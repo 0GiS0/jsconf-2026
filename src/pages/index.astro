@@ -48,9 +48,6 @@ const qrCodeSrc = `${base}/assets/qr-code.png`;
         <div class="chrome-nav-row">
           <span class="nav-arrows" aria-hidden="true">← → ⊕</span>
           <div class="address-bar">https://www.retrogames.com</div>
-          <div class="qr-code-wrapper" title="Escanea para ver en móvil">
-            <img src={qrCodeSrc} alt="QR Code" class="qr-code" />
-          </div>
         </div>
       </div>
 
@@ -68,9 +65,15 @@ const qrCodeSrc = `${base}/assets/qr-code.png`;
         </div>
 
         <div class="hero-right">
-          <div class="hero-title">
-            <h1 id="site-title">Sopla el cartucho</h1>
-            <p class="event-name">{event.name}</p>
+          <div class="hero-title-row">
+            <div class="hero-title">
+              <h1 id="site-title">Sopla el cartucho</h1>
+              <p class="event-name">{event.name}</p>
+            </div>
+            <div class="qr-code-wrapper" title="Escanea para ver en móvil">
+              <img src={qrCodeSrc} alt="QR Code - Escanea para ver en móvil" class="qr-code" />
+              <span class="qr-label">📱 ESCANEA</span>
+            </div>
           </div>
 
           <div class="hero-cards" id="speakers">
