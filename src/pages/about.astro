@@ -1,0 +1,417 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const avatarSrc = `${base}/assets/avatars/gisela-torres.png`;
+
+const skills = [
+  { name: 'AI', value: 80 },
+  { name: 'CLOUD', value: 90 },
+  { name: 'DEVOPS', value: 85 },
+  { name: 'CODE', value: 90 },
+  { name: 'YOUTUBE', value: 95 },
+];
+
+const socials = [
+  { icon: '🌐', label: 'BLOG', href: 'https://www.returngis.net' },
+  { icon: '📺', label: 'YOUTUBE', href: 'https://youtube.com/@intreturgis' },
+  { icon: '🐙', label: 'GITHUB', href: 'https://github.com/0GiS0' },
+  { icon: '🐦', label: 'TWITTER/X', href: 'https://x.com/intreturgis' },
+  { icon: '💼', label: 'LINKEDIN', href: 'https://www.linkedin.com/in/intreturgis/' },
+];
+---
+
+<BaseLayout
+  title="About Me — Sopla el Cartucho"
+  description="Gisela Torres — Senior Cloud Advocate at Microsoft. Speaker at JSConf España 2026."
+  currentPage="about"
+>
+  <section class="about-page">
+    <h1 class="page-title">
+      <span class="title-prefix" aria-hidden="true">►</span> PLAYER 1
+    </h1>
+
+    <div class="about-grid">
+      <!-- Character card -->
+      <div class="char-card pixel-border">
+        <div class="char-header">
+          <div class="avatar-frame pixel-border">
+            <img
+              src={avatarSrc}
+              alt="Gisela Torres — pixel art avatar"
+              class="avatar-img"
+              width="120"
+              height="120"
+            />
+          </div>
+          <div class="char-meta">
+            <h2 class="char-name">GISELA TORRES</h2>
+            <dl class="char-stats-list">
+              <div class="stat-row">
+                <dt>CLASS</dt>
+                <dd>CLOUD ADVOCATE</dd>
+              </div>
+              <div class="stat-row">
+                <dt>LEVEL</dt>
+                <dd>SENIOR</dd>
+              </div>
+              <div class="stat-row">
+                <dt>GUILD</dt>
+                <dd>MICROSOFT</dd>
+              </div>
+              <div class="stat-row">
+                <dt>ALIAS</dt>
+                <dd>0GiS0 / ReturnGis</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+
+        <p class="char-bio">
+          Apasionada de la tecnología, la inteligencia artificial y el desarrollo de software.
+          Comparte conocimientos a través de su canal de YouTube ReturnGis y su blog returngis.net.
+          Microsoft MVP durante muchos años antes de unirse a Microsoft.
+        </p>
+
+        <!-- Skills bars -->
+        <div class="skills-section">
+          <h3 class="skills-title">⚔ SKILLS</h3>
+          {skills.map((s) => (
+            <div class="skill-row">
+              <span class="skill-label">{s.name}</span>
+              <div class="skill-track" title={`${s.value}%`}>
+                <div class="skill-fill" style={`width:${s.value}%`} />
+              </div>
+              <span class="skill-pct">{s.value}%</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Talk & social column -->
+      <div class="side-col">
+        <!-- Current quest -->
+        <div class="quest-card pixel-border">
+          <h3 class="quest-title">🎮 CURRENT QUEST</h3>
+          <p class="quest-name">"Sopla el cartucho"</p>
+          <p class="quest-desc">
+            Una charla sobre GitHub Copilot y agentes de IA en JSConf España 2026.
+          </p>
+        </div>
+
+        <!-- Social links -->
+        <div class="social-card pixel-border">
+          <h3 class="social-title">📡 CONNECT</h3>
+          <div class="social-grid">
+            {socials.map((s) => (
+              <a
+                href={s.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-btn"
+              >
+                <span class="social-icon">{s.icon}</span>
+                <span class="social-label">{s.label}</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* ── Page layout ── */
+  .about-page {
+    padding: 24px 20px 32px;
+  }
+
+  .page-title {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    color: var(--text);
+    text-align: center;
+    margin: 0 0 24px;
+    text-shadow: 2px 2px 0 rgba(116, 86, 59, 0.25);
+  }
+
+  .title-prefix {
+    color: var(--accent);
+  }
+
+  /* ── Grid ── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  /* ── Shared border helper ── */
+  .pixel-border {
+    border: 3px solid var(--border-strong);
+    box-shadow:
+      4px 4px 0 rgba(50, 35, 14, 0.45),
+      inset 0 1px 0 rgba(255, 245, 180, 0.35);
+    background: var(--panel);
+  }
+
+  /* ── Character card ── */
+  .char-card {
+    padding: 18px;
+  }
+
+  .char-header {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 14px;
+  }
+
+  .avatar-frame {
+    flex-shrink: 0;
+    width: 120px;
+    height: 120px;
+    padding: 4px;
+    background: var(--panel2);
+    image-rendering: pixelated;
+  }
+
+  .avatar-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    image-rendering: pixelated;
+  }
+
+  .char-meta {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .char-name {
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    color: var(--accent-dark);
+    margin: 0 0 10px;
+    line-height: 1.4;
+  }
+
+  /* ── Stats list ── */
+  .char-stats-list {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .stat-row {
+    display: flex;
+    gap: 8px;
+    font-family: var(--font-body);
+    font-size: 1.05rem;
+    line-height: 1.2;
+  }
+
+  .stat-row dt {
+    color: var(--muted);
+    min-width: 52px;
+  }
+
+  .stat-row dd {
+    margin: 0;
+    color: var(--text);
+    font-weight: bold;
+  }
+
+  /* ── Bio ── */
+  .char-bio {
+    font-family: var(--font-body);
+    font-size: 1.15rem;
+    line-height: 1.35;
+    color: var(--text);
+    margin: 0 0 16px;
+    padding: 10px 12px;
+    background: var(--panel2);
+    border: 2px solid var(--border);
+  }
+
+  /* ── Skills ── */
+  .skills-section {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .skills-title {
+    font-family: var(--font-display);
+    font-size: 0.65rem;
+    color: var(--text);
+    margin: 0 0 4px;
+  }
+
+  .skill-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .skill-label {
+    font-family: var(--font-body);
+    font-size: 1.05rem;
+    color: var(--muted);
+    min-width: 64px;
+  }
+
+  .skill-track {
+    flex: 1;
+    height: 14px;
+    background: var(--panel2);
+    border: 2px solid var(--border);
+    position: relative;
+  }
+
+  .skill-fill {
+    height: 100%;
+    background: linear-gradient(180deg, #f8c84a, #d48c20);
+    image-rendering: pixelated;
+  }
+
+  .skill-pct {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    color: var(--text);
+    min-width: 36px;
+    text-align: right;
+  }
+
+  /* ── Side column ── */
+  .side-col {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  /* ── Quest card ── */
+  .quest-card {
+    padding: 16px;
+  }
+
+  .quest-title {
+    font-family: var(--font-display);
+    font-size: 0.65rem;
+    color: var(--text);
+    margin: 0 0 10px;
+  }
+
+  .quest-name {
+    font-family: var(--font-display);
+    font-size: 0.7rem;
+    color: var(--accent-dark);
+    margin: 0 0 8px;
+    line-height: 1.5;
+  }
+
+  .quest-desc {
+    font-family: var(--font-body);
+    font-size: 1.1rem;
+    line-height: 1.35;
+    color: var(--text);
+    margin: 0;
+  }
+
+  /* ── Social card ── */
+  .social-card {
+    padding: 16px;
+  }
+
+  .social-title {
+    font-family: var(--font-display);
+    font-size: 0.65rem;
+    color: var(--text);
+    margin: 0 0 12px;
+  }
+
+  .social-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .social-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(180deg, #f8c84a, #d48c20);
+    border: 3px solid var(--border-strong);
+    box-shadow:
+      3px 3px 0 rgba(50, 35, 14, 0.6),
+      inset 0 1px 0 rgba(255, 245, 180, 0.5);
+    padding: 8px 14px;
+    font-family: var(--font-display);
+    font-size: 0.55rem;
+    color: #1e140a;
+    text-decoration: none;
+    transition: transform 0.1s, box-shadow 0.1s;
+    cursor: pointer;
+  }
+
+  .social-btn:hover {
+    background: linear-gradient(180deg, #ffd85a, #e09a28);
+    box-shadow:
+      2px 2px 0 rgba(50, 35, 14, 0.6),
+      inset 0 1px 0 rgba(255, 245, 180, 0.5);
+    transform: translate(1px, 1px);
+  }
+
+  .social-btn:active {
+    background: linear-gradient(180deg, #b87818, #8a5810);
+    box-shadow:
+      inset 2px 2px 0 rgba(50, 35, 14, 0.5),
+      inset -1px -1px 0 rgba(255, 245, 180, 0.15);
+    transform: translate(2px, 2px);
+    color: #f5e0b0;
+  }
+
+  .social-icon {
+    font-size: 1.2rem;
+    line-height: 1;
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 860px) {
+    .about-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .about-page {
+      padding: 16px 10px 24px;
+    }
+
+    .page-title {
+      font-size: 1rem;
+    }
+
+    .char-header {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .char-name {
+      font-size: 0.7rem;
+    }
+
+    .char-stats-list {
+      align-items: center;
+    }
+
+    .stat-row {
+      justify-content: center;
+    }
+  }
+</style>
