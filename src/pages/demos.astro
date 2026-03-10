@@ -1,0 +1,271 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const demos = [
+  {
+    emoji: '🤖',
+    title: 'Squad',
+    description: 'Tu equipo de IA. Describe lo que quieres construir y obtén un equipo de especialistas en tu repo.',
+    link: 'https://github.com/0GiS0/squad',
+    number: '01',
+  },
+  {
+    emoji: '🌐',
+    title: 'Agentic Browser Tool',
+    description: 'Herramienta de navegador agéntico para GitHub Copilot CLI.',
+    link: 'https://docs.github.com/en/copilot/chat/github-copilot-in-the-cli/using-copilot-extensions-in-the-cli',
+    number: '02',
+  },
+  {
+    emoji: '🔌',
+    title: '3rd Party Agents en GitHub.com',
+    description: 'Agentes de terceros integrados en GitHub.',
+    link: 'https://github.com/marketplace?type=apps&copilot_app=true',
+    number: '03',
+  },
+  {
+    emoji: '⚡',
+    title: 'Agentic Workflows',
+    description: 'Flujos de trabajo agénticos con GitHub Actions.',
+    link: 'https://github.com/features/copilot/extensions',
+    number: '04',
+  },
+];
+---
+
+<BaseLayout title="Demos | JSConf 2026" currentPage="demos">
+  <section class="demos-section">
+    <div class="page-header">
+      <h1 class="page-title">SELECT YOUR DEMO</h1>
+      <p class="page-subtitle">▶ PRESS START TO EXPLORE ◀</p>
+    </div>
+
+    <div class="demos-grid">
+      {demos.map((demo) => (
+        <a href={demo.link} target="_blank" rel="noopener noreferrer" class="demo-cartridge">
+          <div class="cartridge-top">
+            <div class="groove"></div>
+            <div class="groove"></div>
+            <div class="groove"></div>
+          </div>
+
+          <div class="cartridge-body">
+            <div class="cartridge-label">
+              <span class="demo-number">No.{demo.number}</span>
+              <span class="demo-emoji" aria-hidden="true">{demo.emoji}</span>
+              <h2 class="demo-title">{demo.title}</h2>
+              <p class="demo-description">{demo.description}</p>
+              <div class="label-footer">
+                <span class="play-hint">► PLAY</span>
+                <span class="link-icon">🔗</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="cartridge-bottom">
+            <div class="connector"></div>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .demos-section {
+    padding: 24px 16px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  /* ── Page header ──────────────────────────────────── */
+  .page-header {
+    text-align: center;
+    margin-bottom: 32px;
+  }
+
+  .page-title {
+    font-family: var(--font-display);
+    font-size: clamp(0.75rem, 2.5vw, 1.1rem);
+    color: var(--accent);
+    text-shadow: 2px 2px 0 var(--accent-dark);
+    margin: 0 0 12px;
+    letter-spacing: 0.05em;
+  }
+
+  .page-subtitle {
+    font-family: var(--font-display);
+    font-size: 0.5rem;
+    color: var(--muted);
+    margin: 0;
+    animation: blink 1.2s step-end infinite;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+
+  /* ── Grid ─────────────────────────────────────────── */
+  .demos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 28px;
+    justify-items: center;
+  }
+
+  /* ── Cartridge link ───────────────────────────────── */
+  .demo-cartridge {
+    display: block;
+    width: 100%;
+    max-width: 320px;
+    text-decoration: none;
+    color: inherit;
+    perspective: 600px;
+    transition: transform 0.3s ease;
+  }
+
+  .demo-cartridge:hover {
+    transform: translateY(-6px);
+  }
+
+  .demo-cartridge:hover .cartridge-body {
+    transform: rotateX(2deg) rotateY(-3deg);
+    box-shadow:
+      4px 6px 0 var(--border),
+      6px 8px 0 rgba(0, 0, 0, 0.15);
+  }
+
+  .demo-cartridge:hover .play-hint {
+    color: #c8f0b0;
+    text-shadow: 0 0 6px rgba(200, 240, 176, 0.5);
+  }
+
+  /* ── Cartridge top grooves ────────────────────────── */
+  .cartridge-top {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    padding: 6px 20%;
+  }
+
+  .groove {
+    height: 3px;
+    flex: 1;
+    background: var(--border);
+    border-radius: 1px;
+  }
+
+  /* ── Cartridge body ───────────────────────────────── */
+  .cartridge-body {
+    background:
+      linear-gradient(145deg, #c0a878 0%, #a89060 40%, #9a8358 100%);
+    border: 3px solid var(--border);
+    border-radius: 6px 6px 4px 4px;
+    padding: 4px;
+    box-shadow:
+      3px 4px 0 var(--border),
+      inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  /* ── Label area ───────────────────────────────────── */
+  .cartridge-label {
+    background: linear-gradient(160deg, #22375e 0%, #0f1a30 100%);
+    border: 2px solid rgba(0, 0, 0, 0.4);
+    border-radius: 3px;
+    padding: 14px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 160px;
+  }
+
+  .demo-number {
+    font-family: var(--font-display);
+    font-size: 0.4rem;
+    color: #6a8aaa;
+    letter-spacing: 0.1em;
+    align-self: flex-end;
+  }
+
+  .demo-emoji {
+    font-size: 1.8rem;
+    text-align: center;
+    filter: saturate(0.8);
+    line-height: 1;
+  }
+
+  .demo-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 0.5rem;
+    line-height: 1.6;
+    color: #f5d060;
+    text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.6);
+  }
+
+  .demo-description {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    line-height: 1.3;
+    color: #a8c8e8;
+    flex: 1;
+  }
+
+  .label-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: auto;
+    padding-top: 4px;
+  }
+
+  .play-hint {
+    font-family: var(--font-display);
+    font-size: 0.4rem;
+    color: #4a8a5a;
+    letter-spacing: 0.05em;
+    transition: color 0.3s ease, text-shadow 0.3s ease;
+  }
+
+  .link-icon {
+    font-size: 0.75rem;
+    opacity: 0.6;
+  }
+
+  /* ── Cartridge bottom connector ───────────────────── */
+  .cartridge-bottom {
+    display: flex;
+    justify-content: center;
+    padding-top: 2px;
+  }
+
+  .connector {
+    width: 60%;
+    height: 8px;
+    background: var(--border);
+    border-radius: 0 0 3px 3px;
+    border: 2px solid var(--border-strong);
+    border-top: none;
+  }
+
+  /* ── Focus styles ─────────────────────────────────── */
+  .demo-cartridge:focus-visible {
+    outline: 3px dashed var(--accent);
+    outline-offset: 4px;
+    border-radius: 4px;
+  }
+
+  /* ── Responsive ───────────────────────────────────── */
+  @media (max-width: 600px) {
+    .demos-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .demos-section {
+      padding: 16px 12px;
+    }
+  }
+</style>
