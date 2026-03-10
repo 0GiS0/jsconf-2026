@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
 const demos = [
   {
     emoji: '🤖',
@@ -14,6 +16,7 @@ const demos = [
     title: 'Agentic Browser Tool',
     description: 'Herramienta de navegador agéntico para GitHub Copilot CLI.',
     link: 'https://youtu.be/ccj7ok6s3hA',
+    thumbnail: `${base}/assets/demos/agentic-browser-tool.png`,
     number: '02',
   },
   {
@@ -28,6 +31,7 @@ const demos = [
     title: 'Agentic Workflows',
     description: 'Flujos de trabajo agénticos con GitHub Actions.',
     link: 'https://youtu.be/TGX30Z9YVnY',
+    thumbnail: `${base}/assets/demos/agentic-workflows.png`,
     number: '04',
   },
 ];
@@ -46,7 +50,11 @@ const demos = [
           <div class="cartridge-body">
             <div class="cartridge-label">
               <span class="demo-number">No.{demo.number}</span>
-              <span class="demo-emoji" aria-hidden="true">{demo.emoji}</span>
+              {demo.thumbnail ? (
+                <img src={demo.thumbnail} alt={demo.title} class="demo-thumbnail" />
+              ) : (
+                <span class="demo-emoji" aria-hidden="true">{demo.emoji}</span>
+              )}
               <h2 class="demo-title">{demo.title}</h2>
               <p class="demo-description">{demo.description}</p>
               <div class="label-footer">
@@ -173,6 +181,13 @@ const demos = [
     text-align: center;
     filter: saturate(0.8);
     line-height: 1;
+  }
+
+  .demo-thumbnail {
+    width: 100%;
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    border-radius: 2px;
+    image-rendering: pixelated;
   }
 
   .demo-title {
