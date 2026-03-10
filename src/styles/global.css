@@ -387,9 +387,10 @@ main {
 .hero-title-row {
   display: flex;
   align-items: center;
-  justify-content: flex-start;
+  justify-content: space-between;
   gap: 30px;
   margin-bottom: 20px;
+  padding-right: 80px;
 }
 
 .qr-code-wrapper {
@@ -413,8 +414,8 @@ main {
 
 .qr-code {
   display: block;
-  width: 120px;
-  height: 120px;
+  width: 140px;
+  height: 140px;
   image-rendering: pixelated;
 }
 
