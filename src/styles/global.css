@@ -464,6 +464,58 @@ main {
   transition: opacity 0.15s ease-in-out;
 }
 
+/* ─────────────────────────────────────────────────
+   GAME OVER Overlay
+───────────────────────────────────────────────── */
+.game-over-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #0f380f;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+  z-index: 100;
+}
+
+.game-over-overlay.visible {
+  opacity: 1;
+}
+
+.game-over-text {
+  font-family: var(--font-display);
+  font-size: 24px;
+  color: #ff4444;
+  text-shadow: 
+    2px 2px 0 #880000,
+    0 0 10px #ff0000;
+  animation: game-over-blink 1s ease-in-out infinite;
+}
+
+.game-over-hint {
+  font-family: var(--font-display);
+  font-size: 8px;
+  color: #88ff88;
+  margin-top: 16px;
+  animation: game-over-pulse 2s ease-in-out infinite;
+}
+
+@keyframes game-over-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+@keyframes game-over-pulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
 @media (max-width: 768px) {
   .hero-title-row {
     flex-direction: column;
