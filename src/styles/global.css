@@ -387,8 +387,8 @@ main {
 .hero-title-row {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 20px;
+  justify-content: flex-start;
+  gap: 30px;
   margin-bottom: 20px;
 }
 

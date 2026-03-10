@@ -18,10 +18,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const rawHeroAvatar = heroTalk?.assets?.avatar8bit ?? '/placeholders/avatar.svg';
 const heroAvatar = rawHeroAvatar.startsWith('/') ? `${base}${rawHeroAvatar}` : rawHeroAvatar;
 
-// Card rows: show all talks except hero
-const cardTalks = talks.filter((_, i) => i !== heroIndex);
-const firstRow = cardTalks.slice(0, 3);
-const remainingTalks = cardTalks.slice(3);
+// Card rows: show ALL talks including hero (hero will also be a cartridge)
+const firstRow = talks.slice(0, 3);
+const remainingTalks = talks.slice(3);
 
 const qrCodeSrc = `${base}/assets/qr-code.png`;
 ---
