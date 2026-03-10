@@ -428,6 +428,42 @@ main {
   text-align: center;
 }
 
+/* ─────────────────────────────────────────────────
+   Interactive Console: Cartridge selection
+───────────────────────────────────────────────── */
+.card-wrap {
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.card-wrap:hover {
+  transform: translateY(-4px) scale(1.02);
+}
+
+.card-wrap.is-selected {
+  transform: translateY(-8px) scale(1.05);
+  filter: drop-shadow(0 8px 16px rgba(240, 180, 80, 0.5));
+}
+
+.card-wrap.is-selected::after {
+  content: '▶ PLAYING';
+  position: absolute;
+  bottom: -24px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-display);
+  font-size: 8px;
+  color: var(--accent);
+  background: var(--border-strong);
+  padding: 4px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+/* Screen image transition */
+.screen-img {
+  transition: opacity 0.15s ease-in-out;
+}
+
 @media (max-width: 768px) {
   .hero-title-row {
     flex-direction: column;

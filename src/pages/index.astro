@@ -101,4 +101,77 @@ const qrCodeSrc = `${base}/assets/qr-code.png`;
       </footer>
     </div>
   </div>
+
+  <script>
+    // Interactive console: click cartridge to load speaker in GameBoy
+    document.addEventListener('DOMContentLoaded', () => {
+      const screen = document.getElementById('gameboy-screen') as HTMLImageElement;
+      const cartridges = document.querySelectorAll('.card-wrap[data-talk-id]');
+      
+      if (!screen || cartridges.length === 0) return;
+
+      // Find talk happening NOW based on current time
+      function getCurrentTalk(): HTMLElement | null {
+        const now = new Date();
+        const currentTime = now.getHours().toString().padStart(2, '0') + ':' + 
+                           now.getMinutes().toString().padStart(2, '0');
+        
+        for (const card of cartridges) {
+          const start = card.getAttribute('data-time-start');
+          const end = card.getAttribute('data-time-end');
+          if (start && end && currentTime >= start && currentTime < end) {
+            return card as HTMLElement;
+          }
+        }
+        return null;
+      }
+
+      // Select a cartridge and update GameBoy screen
+      function selectCartridge(card: HTMLElement) {
+        // Remove selected from all
+        cartridges.forEach(c => c.classList.remove('is-selected'));
+        
+        // Add selected to clicked card
+        card.classList.add('is-selected');
+        
+        // Update GameBoy screen with smooth transition
+        const avatar = card.getAttribute('data-avatar');
+        const speaker = card.getAttribute('data-speaker');
+        
+        if (avatar && screen) {
+          screen.style.opacity = '0';
+          setTimeout(() => {
+            screen.src = avatar;
+            screen.alt = speaker || '';
+            screen.style.opacity = '1';
+          }, 150);
+        }
+
+        // Scroll cartridge into view if needed
+        card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      // Add click handlers to all cartridges
+      cartridges.forEach(card => {
+        card.addEventListener('click', () => {
+          selectCartridge(card as HTMLElement);
+        });
+        
+        // Add cursor pointer style
+        (card as HTMLElement).style.cursor = 'pointer';
+      });
+
+      // On load: select current talk or first one
+      const currentTalk = getCurrentTalk();
+      if (currentTalk) {
+        selectCartridge(currentTalk);
+      } else {
+        // Select first cartridge by default
+        const firstCard = cartridges[0] as HTMLElement;
+        if (firstCard) {
+          firstCard.classList.add('is-selected');
+        }
+      }
+    });
+  </script>
 </BaseLayout>
