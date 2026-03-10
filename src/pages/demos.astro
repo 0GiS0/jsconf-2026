@@ -6,28 +6,28 @@ const demos = [
     emoji: '🤖',
     title: 'Squad',
     description: 'Tu equipo de IA. Describe lo que quieres construir y obtén un equipo de especialistas en tu repo.',
-    link: 'https://github.com/0GiS0/squad',
+    link: 'https://github.com/bradygaster/squad',
     number: '01',
   },
   {
     emoji: '🌐',
     title: 'Agentic Browser Tool',
     description: 'Herramienta de navegador agéntico para GitHub Copilot CLI.',
-    link: 'https://docs.github.com/en/copilot/chat/github-copilot-in-the-cli/using-copilot-extensions-in-the-cli',
+    link: 'https://youtu.be/ccj7ok6s3hA',
     number: '02',
   },
   {
     emoji: '🔌',
     title: '3rd Party Agents en GitHub.com',
     description: 'Agentes de terceros integrados en GitHub.',
-    link: 'https://github.com/marketplace?type=apps&copilot_app=true',
+    link: 'https://docs.github.com/en/copilot/concepts/agents/about-third-party-agents',
     number: '03',
   },
   {
     emoji: '⚡',
     title: 'Agentic Workflows',
     description: 'Flujos de trabajo agénticos con GitHub Actions.',
-    link: 'https://github.com/features/copilot/extensions',
+    link: 'https://youtu.be/TGX30Z9YVnY',
     number: '04',
   },
 ];
@@ -43,12 +43,6 @@ const demos = [
     <div class="demos-grid">
       {demos.map((demo) => (
         <a href={demo.link} target="_blank" rel="noopener noreferrer" class="demo-cartridge">
-          <div class="cartridge-top">
-            <div class="groove"></div>
-            <div class="groove"></div>
-            <div class="groove"></div>
-          </div>
-
           <div class="cartridge-body">
             <div class="cartridge-label">
               <span class="demo-number">No.{demo.number}</span>
@@ -139,21 +133,6 @@ const demos = [
   .demo-cartridge:hover .play-hint {
     color: #c8f0b0;
     text-shadow: 0 0 6px rgba(200, 240, 176, 0.5);
-  }
-
-  /* ── Cartridge top grooves ────────────────────────── */
-  .cartridge-top {
-    display: flex;
-    justify-content: center;
-    gap: 6px;
-    padding: 6px 20%;
-  }
-
-  .groove {
-    height: 3px;
-    flex: 1;
-    background: var(--border);
-    border-radius: 1px;
   }
 
   /* ── Cartridge body ───────────────────────────────── */
