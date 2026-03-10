@@ -1,6 +1,6 @@
 {
   "name": "🎮 JSConf 2026 - Sopla el Cartucho",
-  "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:24",
   "customizations": {
     "vscode": {
       "extensions": [
