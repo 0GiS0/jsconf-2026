@@ -380,3 +380,39 @@ main {
   }
 
 }
+
+/* ─────────────────────────────────────────────────
+   QR Code en barra del navegador retro
+───────────────────────────────────────────────── */
+.qr-code-wrapper {
+  background: var(--panel);
+  border: 2px solid var(--border-strong);
+  border-radius: 3px;
+  padding: 4px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.qr-code-wrapper:hover {
+  transform: scale(1.1);
+}
+
+.qr-code {
+  display: block;
+  width: 50px;
+  height: 50px;
+  image-rendering: pixelated;
+}
+
+@media (max-width: 768px) {
+  .qr-code-wrapper {
+    padding: 3px;
+  }
+  
+  .qr-code {
+    width: 40px;
+    height: 40px;
+  }
+}

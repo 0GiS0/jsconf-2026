@@ -22,6 +22,8 @@ const heroAvatar = rawHeroAvatar.startsWith('/') ? `${base}${rawHeroAvatar}` : r
 const cardTalks = talks.filter((_, i) => i !== heroIndex);
 const firstRow = cardTalks.slice(0, 3);
 const remainingTalks = cardTalks.slice(3);
+
+const qrCodeSrc = `${base}/assets/qr-code.png`;
 ---
 
 <BaseLayout
@@ -46,6 +48,9 @@ const remainingTalks = cardTalks.slice(3);
         <div class="chrome-nav-row">
           <span class="nav-arrows" aria-hidden="true">← → ⊕</span>
           <div class="address-bar">https://www.retrogames.com</div>
+          <div class="qr-code-wrapper" title="Escanea para ver en móvil">
+            <img src={qrCodeSrc} alt="QR Code" class="qr-code" />
+          </div>
         </div>
       </div>
 
