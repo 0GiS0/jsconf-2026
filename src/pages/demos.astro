@@ -43,12 +43,11 @@ const demos = [
     bonus: true,
   },
   {
-    emoji: '🧠',
-    title: 'GitHub Models',
-    description: 'Prueba modelos de IA directamente desde GitHub. GPT, Llama, Mistral y más.',
-    link: 'https://github.com/marketplace/models',
+    emoji: '💻',
+    title: 'GitHub Copilot CLI',
+    description: 'Agentes de IA directamente en tu terminal. Coming soon!',
     number: '06',
-    bonus: true,
+    comingSoon: true,
   },
 ];
 ---
@@ -61,33 +60,44 @@ const demos = [
     </div>
 
     <div class="demos-grid">
-      {demos.map((demo) => (
-        <a href={demo.link} target="_blank" rel="noopener noreferrer" class:list={['demo-cartridge', { bonus: demo.bonus }]}>
-          <div class="cartridge-body">
-            <div class="cartridge-label">
-              <div class="label-top">
-                <span class="demo-number">No.{demo.number}</span>
-                {demo.bonus && <span class="bonus-badge">★ BONUS</span>}
-              </div>
-              {demo.thumbnail ? (
-                <img src={demo.thumbnail} alt={demo.title} class="demo-thumbnail" />
-              ) : (
-                <span class="demo-emoji" aria-hidden="true">{demo.emoji}</span>
-              )}
-              <h2 class="demo-title">{demo.title}</h2>
-              <p class="demo-description">{demo.description}</p>
-              <div class="label-footer">
-                <span class="play-hint">► PLAY</span>
-                <span class="link-icon">🔗</span>
+      {demos.map((demo) => {
+        const Tag = demo.comingSoon ? 'div' : 'a';
+        return (
+          <Tag
+            {...(!demo.comingSoon && { href: demo.link, target: '_blank', rel: 'noopener noreferrer' })}
+            class:list={['demo-cartridge', { bonus: demo.bonus, 'coming-soon': demo.comingSoon }]}
+          >
+            <div class="cartridge-body">
+              <div class="cartridge-label">
+                <div class="label-top">
+                  <span class="demo-number">No.{demo.number}</span>
+                  {demo.bonus && <span class="bonus-badge">★ BONUS</span>}
+                  {demo.comingSoon && <span class="coming-soon-badge">🎬 COMING SOON</span>}
+                </div>
+                {demo.thumbnail ? (
+                  <img src={demo.thumbnail} alt={demo.title} class="demo-thumbnail" />
+                ) : (
+                  <span class="demo-emoji" aria-hidden="true">{demo.emoji}</span>
+                )}
+                <h2 class="demo-title">{demo.title}</h2>
+                <p class="demo-description">{demo.description}</p>
+                <div class="label-footer">
+                  {demo.comingSoon ? (
+                    <span class="play-hint coming-soon-hint">⏳ SOON</span>
+                  ) : (
+                    <span class="play-hint">► PLAY</span>
+                  )}
+                  {!demo.comingSoon && <span class="link-icon">🔗</span>}
+                </div>
               </div>
             </div>
-          </div>
 
-          <div class="cartridge-bottom">
-            <div class="connector"></div>
-          </div>
-        </a>
-      ))}
+            <div class="cartridge-bottom">
+              <div class="connector"></div>
+            </div>
+          </Tag>
+        );
+      })}
     </div>
   </section>
 </BaseLayout>
@@ -148,6 +158,34 @@ const demos = [
 
   .demo-cartridge:hover {
     transform: translateY(-6px);
+  }
+
+  .demo-cartridge.coming-soon {
+    cursor: default;
+    opacity: 0.7;
+  }
+
+  .demo-cartridge.coming-soon:hover {
+    transform: none;
+  }
+
+  .demo-cartridge.coming-soon .cartridge-body {
+    background: linear-gradient(145deg, #8a8a8a 0%, #6a6a6a 40%, #5a5a5a 100%);
+  }
+
+  .coming-soon-badge {
+    font-family: var(--font-display);
+    font-size: 0.35rem;
+    color: #ff9040;
+    background: rgba(255, 144, 64, 0.15);
+    padding: 2px 6px;
+    border: 1px solid rgba(255, 144, 64, 0.4);
+    border-radius: 2px;
+    letter-spacing: 0.05em;
+  }
+
+  .coming-soon-hint {
+    color: #8a8a8a;
   }
 
   .demo-cartridge:hover .cartridge-body {
