@@ -34,6 +34,22 @@ const demos = [
     thumbnail: `${base}/assets/demos/agentic-workflows.jpg`,
     number: '04',
   },
+  {
+    emoji: '🧩',
+    title: 'MCP Servers',
+    description: 'Model Context Protocol: conecta tus herramientas favoritas con los agentes de IA.',
+    link: 'https://github.com/modelcontextprotocol/servers',
+    number: '05',
+    bonus: true,
+  },
+  {
+    emoji: '🧠',
+    title: 'GitHub Models',
+    description: 'Prueba modelos de IA directamente desde GitHub. GPT, Llama, Mistral y más.',
+    link: 'https://github.com/marketplace/models',
+    number: '06',
+    bonus: true,
+  },
 ];
 ---
 
@@ -46,10 +62,13 @@ const demos = [
 
     <div class="demos-grid">
       {demos.map((demo) => (
-        <a href={demo.link} target="_blank" rel="noopener noreferrer" class="demo-cartridge">
+        <a href={demo.link} target="_blank" rel="noopener noreferrer" class:list={['demo-cartridge', { bonus: demo.bonus }]}>
           <div class="cartridge-body">
             <div class="cartridge-label">
-              <span class="demo-number">No.{demo.number}</span>
+              <div class="label-top">
+                <span class="demo-number">No.{demo.number}</span>
+                {demo.bonus && <span class="bonus-badge">★ BONUS</span>}
+              </div>
               {demo.thumbnail ? (
                 <img src={demo.thumbnail} alt={demo.title} class="demo-thumbnail" />
               ) : (
@@ -173,7 +192,23 @@ const demos = [
     font-size: 0.4rem;
     color: #6a8aaa;
     letter-spacing: 0.1em;
-    align-self: flex-end;
+  }
+
+  .label-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .bonus-badge {
+    font-family: var(--font-display);
+    font-size: 0.35rem;
+    color: #ffd700;
+    background: rgba(255, 215, 0, 0.15);
+    padding: 2px 6px;
+    border: 1px solid rgba(255, 215, 0, 0.4);
+    border-radius: 2px;
+    letter-spacing: 0.05em;
   }
 
   .demo-emoji {
