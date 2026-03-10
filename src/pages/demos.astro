@@ -56,7 +56,7 @@ const demos = [
 <BaseLayout title="Demos | JSConf 2026" currentPage="demos">
   <section class="demos-section">
     <div class="page-header">
-      <h1 class="page-title">SELECT YOUR DEMO</h1>
+      <h1 class="page-title">CHOOSE YOUR QUEST</h1>
       <p class="page-subtitle">▶ PRESS START TO EXPLORE ◀</p>
     </div>
 
@@ -144,11 +144,13 @@ const demos = [
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
     gap: 28px;
     justify-items: center;
+    align-items: stretch;
   }
 
   /* ── Cartridge link ───────────────────────────────── */
   .demo-cartridge {
-    display: block;
+    display: flex;
+    flex-direction: column;
     width: 100%;
     max-width: 320px;
     text-decoration: none;
@@ -212,6 +214,7 @@ const demos = [
       3px 4px 0 var(--border),
       inset 0 1px 0 rgba(255, 255, 255, 0.2);
     transition: transform 0.3s ease, box-shadow 0.3s ease;
+    flex: 1;
   }
 
   /* ── Label area ───────────────────────────────────── */
@@ -224,6 +227,7 @@ const demos = [
     flex-direction: column;
     gap: 8px;
     min-height: 160px;
+    flex: 1;
   }
 
   .demo-number {
