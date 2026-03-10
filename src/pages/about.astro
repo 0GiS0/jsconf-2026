@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const avatarSrc = `${base}/assets/avatars/gisela-torres.png`;
+const avatarSrc = `${base}/assets/avatars/gisela-torres-profile.jpg`;
 
 const skills = [
   { name: 'AI', value: 80 },
@@ -14,16 +14,16 @@ const skills = [
 
 const socials = [
   { icon: '🌐', label: 'BLOG', href: 'https://www.returngis.net' },
-  { icon: '📺', label: 'YOUTUBE', href: 'https://youtube.com/@intreturgis' },
+  { icon: '📺', label: 'YOUTUBE', href: 'https://youtube.com/@returngis' },
   { icon: '🐙', label: 'GITHUB', href: 'https://github.com/0GiS0' },
-  { icon: '🐦', label: 'TWITTER/X', href: 'https://x.com/intreturgis' },
-  { icon: '💼', label: 'LINKEDIN', href: 'https://www.linkedin.com/in/intreturgis/' },
+  { icon: '✖', label: 'X', href: 'https://x.com/0GiS0' },
+  { icon: '💼', label: 'LINKEDIN', href: 'https://www.linkedin.com/in/giselatorresbuitrago/' },
 ];
 ---
 
 <BaseLayout
   title="About Me — Sopla el Cartucho"
-  description="Gisela Torres — Senior Cloud Advocate at Microsoft. Speaker at JSConf España 2026."
+  description="Gisela Torres — Global Blackbelt at Microsoft. Speaker at JSConf España 2026."
   currentPage="about"
 >
   <section class="about-page">
@@ -38,7 +38,7 @@ const socials = [
           <div class="avatar-frame pixel-border">
             <img
               src={avatarSrc}
-              alt="Gisela Torres — pixel art avatar"
+              alt="Gisela Torres"
               class="avatar-img"
               width="120"
               height="120"
@@ -49,11 +49,7 @@ const socials = [
             <dl class="char-stats-list">
               <div class="stat-row">
                 <dt>CLASS</dt>
-                <dd>CLOUD ADVOCATE</dd>
-              </div>
-              <div class="stat-row">
-                <dt>LEVEL</dt>
-                <dd>SENIOR</dd>
+                <dd>GLOBAL BLACKBELT</dd>
               </div>
               <div class="stat-row">
                 <dt>GUILD</dt>
@@ -61,7 +57,7 @@ const socials = [
               </div>
               <div class="stat-row">
                 <dt>ALIAS</dt>
-                <dd>0GiS0 / ReturnGis</dd>
+                <dd>0GiS0</dd>
               </div>
             </dl>
           </div>
@@ -175,7 +171,7 @@ const socials = [
     height: 120px;
     padding: 4px;
     background: var(--panel2);
-    image-rendering: pixelated;
+    overflow: hidden;
   }
 
   .avatar-img {
@@ -183,7 +179,7 @@ const socials = [
     width: 100%;
     height: 100%;
     object-fit: cover;
-    image-rendering: pixelated;
+    border-radius: 2px;
   }
 
   .char-meta {
