@@ -363,9 +363,8 @@ main {
     justify-content: center;
   }
 
-  .console-stage {
-    width: 240px;
-    min-height: 230px;
+  .hero-title-row {
+    padding-right: 0;
   }
 
   .hero-cards {
@@ -377,10 +376,27 @@ main {
   }
 }
 
+@media (max-width: 640px) {
+  /* Ocultar QR en móvil: el QR es para escanear desde otro dispositivo */
+  .qr-code-wrapper {
+    display: none;
+  }
+
+  /* Simplificar chrome del navegador en móvil */
+  .chrome-menu {
+    display: none;
+  }
+}
+
 @media (max-width: 560px) {
   .chrome-buttons {
     position: static;
     margin-top: 6px;
+  }
+
+  /* Ocultar consola GameBoy en móvil para ahorrar espacio vertical */
+  .hero-left {
+    display: none;
   }
 
   .hero-cards,
@@ -388,6 +404,18 @@ main {
     grid-template-columns: 1fr;
   }
 
+  /* Reducir tamaño de título en pantallas muy pequeñas */
+  .hero-title h1 {
+    font-size: clamp(1.4rem, 7vw, 2rem);
+  }
+
+  .event-name {
+    font-size: clamp(0.7rem, 3.5vw, 1rem);
+  }
+
+  .desktop-wrap {
+    padding: 6px;
+  }
 }
 
 /* ─────────────────────────────────────────────────
@@ -545,3 +573,4 @@ main {
     font-size: 8px;
   }
 }
+
