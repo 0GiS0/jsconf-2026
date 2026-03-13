@@ -452,7 +452,7 @@ main {
     grid-template-columns: 1fr;
   }
 
-  /* Reducir tamaño de título en pantallas muy pequeñas */
+  /* Permitir que el contenedor del título use todo el ancho en pantallas muy pequeñas */
   .hero-title {
     max-width: none;
   }
