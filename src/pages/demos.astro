@@ -3,28 +3,58 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
-const demos = [
-  {
-    emoji: '🤖',
-    title: 'Squad',
-    description: 'Tu equipo de IA. Describe lo que quieres construir y obtén un equipo de especialistas en tu repo.',
-    link: 'https://github.com/bradygaster/squad',
-    number: '01',
-  },
+type Demo = {
+  emoji: string;
+  title: string;
+  description: string;
+  link: string;
+  number: string;
+  thumbnail?: string;
+  bonus?: boolean;
+  comingSoon?: boolean;
+};
+
+function youtubeVideoIdFromUrl(url: string) {
+  try {
+    const parsed = new URL(url);
+    if (parsed.hostname === 'youtu.be') return parsed.pathname.slice(1);
+
+    if (parsed.hostname.includes('youtube.com')) {
+      const watchId = parsed.searchParams.get('v');
+      if (watchId) return watchId;
+
+      const parts = parsed.pathname.split('/');
+      const embedIndex = parts.findIndex((part) => part === 'embed');
+      if (embedIndex !== -1 && parts[embedIndex + 1]) return parts[embedIndex + 1];
+    }
+  } catch {
+    // ignore malformed urls
+  }
+
+  return undefined;
+}
+
+function youtubeThumbnail(url: string, quality: 'maxresdefault' | 'hqdefault' = 'maxresdefault') {
+  const id = youtubeVideoIdFromUrl(url);
+  if (!id) return undefined;
+  return `https://i.ytimg.com/vi/${id}/${quality}.jpg`;
+}
+
+const demos: Demo[] = [
   {
     emoji: '🌐',
     title: 'Agentic Browser Tool',
     description: 'Herramienta de navegador agéntico para GitHub Copilot CLI.',
     link: 'https://youtu.be/ccj7ok6s3hA',
-    thumbnail: `${base}/assets/demos/agentic-browser-tool.jpg`,
-    number: '02',
+    thumbnail: youtubeThumbnail('https://youtu.be/ccj7ok6s3hA') ?? `${base}/assets/demos/agentic-browser-tool.jpg`,
+    number: '01',
   },
   {
     emoji: '🔌',
     title: '3rd Party Agents en GitHub.com',
     description: 'Agentes de terceros integrados en GitHub.',
     link: 'https://docs.github.com/en/copilot/concepts/agents/about-third-party-agents',
-    number: '03',
+    number: '02',
   },
   {
     emoji: '⚡',
@@ -32,7 +62,7 @@ const demos = [
     description: 'Flujos de trabajo agénticos con GitHub Actions.',
     link: 'https://youtu.be/TGX30Z9YVnY',
     thumbnail: `${base}/assets/demos/agentic-workflows.jpg`,
-    number: '04',
+    number: '03',
   },
   {
     emoji: '🧩',
@@ -40,7 +70,7 @@ const demos = [
     description: 'Model Context Protocol: conecta tus herramientas favoritas con los agentes de IA.',
     link: `https://www.youtube.com/playlist?list=PLO9JpmNAsqM6hj9FIFIgt5UkHyBiepMrS`,
     thumbnail: `${base}/assets/demos/mcp-servers.jpg`,
-    number: '05',
+    number: '04',
     bonus: true,
   },
   {
@@ -48,7 +78,7 @@ const demos = [
     title: 'GitHub Copilot CLI',
     description: 'Agentes de IA directamente en tu terminal.',
     link: 'https://github.com/features/copilot/cli',
-    number: '06',
+    number: '05',
     bonus: true,
   },
 ];

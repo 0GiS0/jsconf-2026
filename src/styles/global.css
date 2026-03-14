@@ -286,6 +286,15 @@ main {
   text-shadow: 1px 1px 0 rgba(200, 220, 255, 0.4);
 }
 
+.hero-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  margin-bottom: 20px;
+  padding-right: 80px;
+}
+
 .hero-cards {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -348,13 +357,63 @@ main {
   }
 
   .hero {
+    display: grid;
     grid-template-columns: 1fr;
+    grid-template-areas:
+      "console"
+      "title"
+      "cards";
+    gap: 20px;
+    padding: 18px 18px 14px;
   }
 
   .hero-left {
+    grid-area: console;
     flex-direction: column;
     align-items: center;
     gap: 14px;
+  }
+
+  /* Extraer hijos de hero-right para usar grid areas */
+  .hero-right {
+    display: contents;
+  }
+
+  .hero-title-row {
+    grid-area: title;
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding-right: 0;
+    padding-left: 0;
+    margin-bottom: 0;
+  }
+
+  .hero-title {
+    width: auto;
+    max-width: none;
+    margin: 0;
+    padding-top: 0;
+    text-align: center;
+  }
+
+  .hero-title h1 {
+    margin-bottom: 12px;
+    font-size: clamp(1.7rem, 6vw, 2.5rem);
+    line-height: 1.2;
+  }
+
+  .event-name {
+    display: block;
+    font-size: clamp(0.85rem, 3vw, 1.15rem);
+  }
+
+  .hero-cards {
+    grid-area: cards;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .side-nav {
@@ -363,17 +422,22 @@ main {
     justify-content: center;
   }
 
-  .console-stage {
-    width: 240px;
-    min-height: 230px;
-  }
-
-  .hero-cards {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .cartridge-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1024px) {
+  .hero-right {
+    gap: 12px;
+  }
+}
+
+@media (max-width: 640px) {
+
+  /* Simplificar chrome del navegador en móvil */
+  .chrome-menu {
+    display: none;
   }
 }
 
@@ -388,19 +452,43 @@ main {
     grid-template-columns: 1fr;
   }
 
+  /* Permitir que el contenedor del título use todo el ancho en pantallas muy pequeñas */
+  .hero-title {
+    max-width: none;
+  }
+
+  .hero-title h1 {
+    font-size: clamp(1.2rem, 5.8vw, 1.7rem);
+    margin-bottom: 10px;
+    line-height: 1.15;
+  }
+
+  .event-name {
+    font-size: clamp(0.65rem, 3.2vw, 0.9rem);
+  }
+
+  .hero {
+    gap: 24px;
+    padding-inline: 12px;
+  }
+
+  .hero-left {
+    justify-content: center;
+  }
+
+  .hero-title-row {
+    padding-right: 0;
+    justify-content: center;
+  }
+
+  .desktop-wrap {
+    padding: 6px;
+  }
 }
 
 /* ─────────────────────────────────────────────────
    QR Code junto al título
 ───────────────────────────────────────────────── */
-.hero-title-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 30px;
-  margin-bottom: 20px;
-  padding-right: 80px;
-}
 
 .qr-code-wrapper {
   background: var(--panel);
@@ -435,6 +523,13 @@ main {
   color: var(--muted);
   margin-top: 6px;
   text-align: center;
+}
+
+/* Ocultar QR en móvil/tablet: el QR es para escanear desde otro dispositivo */
+@media (max-width: 1024px) {
+  .qr-code-wrapper {
+    display: none;
+  }
 }
 
 /* ─────────────────────────────────────────────────
@@ -527,21 +622,7 @@ main {
 
 @media (max-width: 768px) {
   .hero-title-row {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .qr-code-wrapper {
-    padding: 8px;
-    align-self: center;
-  }
-  
-  .qr-code {
-    width: 100px;
-    height: 100px;
-  }
-
-  .qr-label {
-    font-size: 8px;
+    align-items: center;
   }
 }
+
