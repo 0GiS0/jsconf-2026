@@ -1141,7 +1141,7 @@ jobs:
   pre_activation:
     runs-on: ubuntu-slim
     outputs:
-      activated: ${{ steps.check_membership.outputs.is_team_member == 'true' }}
+      activated: true
       matched_command: ''
     steps:
       - name: Setup Scripts
@@ -1152,7 +1152,7 @@ jobs:
         id: check_membership
         uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
         env:
-          GH_AW_REQUIRED_ROLES: admin,maintainer,write
+          GH_AW_REQUIRED_ROLES: all
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           script: |
