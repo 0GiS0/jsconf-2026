@@ -26,7 +26,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.6",
-    "astro": "^5.5.0",
+    "astro": "^6.1.6",
     "cheerio": "^1.0.0",
     "tsx": "^4.19.2",
     "typescript": "^5.9.3"
